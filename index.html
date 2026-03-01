@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Plasma Pro</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#000">
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+
+<div id="clock"></div>
+
+<div id="ui">
+<label>Speed
+<input type="range" id="speed" min="0" max="5" step="0.1" value="1">
+</label>
+
+<label>Palette
+<select id="palette">
+<option value="0">Neon</option>
+<option value="1">Fire</option>
+<option value="2">Ocean</option>
+<option value="3">Mono</option>
+</select>
+</label>
+
+<button id="export">Export Frame</button>
+<label><input type="checkbox" id="power"> Low Power</label>
+</div>
+
+<script src="app.js"></script>
+<script>
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
